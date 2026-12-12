@@ -3,16 +3,17 @@
 ## 1. What is a compiler?
 It's best to think of a compiler as a translator. Computers can't understand any human language, so they need translating.
 * After writing any code, you can't run it right away. You first need to **compile** it.
-* Compilers are typically provided by massive teams of developers. They take the code you write, ensure it has no errors, then translate it to machine code (the computer's language).
+* Compilers are tools typically provided by massive teams of developers. These tools take the code you write, ensure it has no errors, then translate it to machine code (the computer's language).
 * Later in the course, we'll get into how compilers work under the hood and what effort goes into them. For now, they can be thought of as translators for the computer.
 * **Important note**: People often refer to compiling as **building**; it's the exact same thing.
 
 ## 2. Compiled vs. Interpreted Languages
-While computers only speak machine code, this doesn't mean every language is compiled. This could seem confusing at first, but after writing a few programs the difference will be evident.
+While computers only understand machine code, this doesn't mean every language is compiled. This could seem confusing at first, but after writing a few programs the difference will be evident.
 
-* Interpreted language: Rather than requiring a compiler to translate your code, these languages use **interpreters**. 
-* Interpreters are simply pre-written programs that can read code and appropriately do what the code requested, using their pre-existing machine code.
-* Rather than reading every line of code and translating it once (like compilers do), interpreters go line-by-line every time the program is run.
+* Interpreted language: Rather than requiring a compiler to translate your code, interpreted languages use **interpreters**. 
+* Interpreters are simply pre-written programs that can read code and appropriately do what the code requested, using their pre-existing machine instructions. In other words, it's like giving the computer a sheet of rules that it follows throughout the code.
+* Rather than reading every line of code and translating it once (like compilers do), interpreters go line-by-line **every time** the program is run.
+* Without all the fancy explanations, an interpreter is literally just an app that reads code and performs its pre-written instructions based on what code it sees.
 
 ### Advantages of an interpreted language:
 * Setup is easier, as you only have to download the program that interprets the code.
