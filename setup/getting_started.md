@@ -1,3 +1,26 @@
+# C++
+
+## 1. What is C++?
+C++ is a general-purpose, compiled programming language created by Bjarne Stroustrup in the early 1980s as an extension of the **C** programming language (originally called "C with Classes").
+* **A "multi-paradigm" language:** C++ doesn't force you into one style of coding. It lets you write simple top-to-bottom instructions, organize code into reusable objects, or build flexible templates—all in the same project.
+* **Close to the hardware, yet expressive:** Unlike languages that hide how the computer works behind heavy layers of abstraction, C++ lets you control memory and hardware directly while still offering modern, readable tools through its Standard Library.
+* **Actively evolving:** As mentioned later in the build setup, C++ is updated every three years (C++11, C++14, C++17, C++20, C++23, C++26), adding safer, cleaner, and faster ways to write code without breaking older programs.
+
+## 2. Why Choose C++?
+Learning C++ takes a bit more patience up front than an interpreted language like Python or JavaScript, so it helps to know what you get in return:
+* **Raw speed and efficiency:** Because C++ compiles directly to machine code with almost zero overhead, it is the go-to choice whenever every millisecond or megabyte of memory matters.
+* **Total control:** You decide how data is stored in memory and when it gets cleaned up. Even if you move on to other languages later, understanding how C++ handles memory will make you a much stronger programmer everywhere else.
+* **Massive real-world adoption:** C++ powers much of the software you rely on every day:
+  * **Video games & game engines:** Unreal Engine, Unity's core engine, and most AAA titles.
+  * **Operating systems & browsers:** Windows, macOS, Linux components, Chrome, and Firefox.
+  * **Embedded & hardware systems:** Robotics, self-driving cars, microcontrollers, and aerospace software.
+  * **High-performance applications:** Audio/video editors, database engines, and financial trading platforms.
+
+## 3. What to Expect if You're a Beginner
+* **The compiler is strict—on purpose:** C++ checks your types and syntax before your program ever runs. It can feel picky at first, but those rules catch whole categories of bugs early.
+* **You don't need to learn all of C++ at once:** C++ is a huge language with over 40 years of history. Modern C++ (like the C++20 features we'll use in this course) gives you clean, safe tools so you can focus on building real programs without getting bogged down in outdated habits.
+  * *Note*: this language is massive, and nobody knows the entire thing. You don't need to mindlessly learn every little feature to be a successful C++ programmer.
+
 # Compilers
 
 ## 1. What is a compiler?
@@ -27,15 +50,15 @@ While computers only understand machine code, this doesn't mean every language i
 ## 3. Installing a compiler
 Each platform has different compilers, and choosing the right one is necessary.
 
-### On windows:
+### On Windows:
 * **Recommended (MinGW-w64 via WinLibs):** Keeps your setup aligned with the rest of this tutorial so the same build commands work smoothly alongside macOS and Linux. **Recommended website**: https://winlibs.com 
 * Choose a version (one of the newer versions), download it, then extract the zip folder somewhere permanent without spaces or temporary cleanup (such as `C:\mingw64` or `C:\tools\mingw64`). Avoid `Downloads` or `Desktop`.
 * Navigate to the extracted folder, then click into the `bin` folder. At the top, copy the path to this folder.
 * Next, you need to allow your computer to find your compiler from whatever folder you end up working from. This is done by adding the compiler to the `PATH`.
-* Go to the windows search bar, and open `Edit the system environment variables`. Select `Path` -> `Edit` -> `New`, and add the full path to your bin folder (paste the path you copied earlier).
+* Go to the Windows search bar, and open `Edit the system environment variables`. Select `Path` -> `Edit` -> `New`, and add the full path to your bin folder (paste the path you copied earlier).
 * Click `OK` on all dialogs to save.
 
-* **Testing**: Close any already-open Command Prompt, PowerShell, or editor terminals so they pick up the updated `PATH`. Open `terminal` using the windows search bar, and run `g++ --version`. If your compiler was successfully added to the `PATH`, it will find the compiler and tell you its version.
+* **Testing**: Close any already-open Command Prompt, PowerShell, or editor terminals so they pick up the updated `PATH`. Open `terminal` using the Windows search bar, and run `g++ --version`. If your compiler was successfully added to the `PATH`, it will find the compiler and tell you its version.
 
 * **Common Pitfalls**: If g++ couldn't be found, there are a few possible reasons.
     * Old terminals don't see `PATH` changes: If you ran this test on a terminal that's been open since before the path was added, it will fail to see this path. Just open a new terminal and try again.
@@ -63,8 +86,8 @@ Each platform has different compilers, and choosing the right one is necessary.
 ## 4. Installing an IDE
 
 ### What is an IDE?
-* An IDE is an app you'll use to write code. They typically have good color-coding, formatting, and useful keyboard shortcuts to write code quicker.
-* They also come with community-made extensions that can improve debugging and give you a smoother experience.
+* An IDE (Integrated Development Environment) is an app you'll use to write code that comes with features to assist you. They typically have good debugging tools, color-coding, formatting, and useful keyboard shortcuts to write code quicker.
+* They also come with community-made extensions that can further improve debugging and give you a smoother experience.
 * The IDE that we'll use in this tutorial is Microsoft's **Visual Studio Code**, but you can always use your own and follow along.
 
 ### Installing VS Code:
@@ -74,14 +97,14 @@ Each platform has different compilers, and choosing the right one is necessary.
 ## 5. Your First Build & Run
 *Note*: These instructions assume vscode is the IDE of choice.
 * First, we need to create a directory to keep our code organized. 
-* **Recommended structure**: Using your file navigator (Finder on Mac, Files on Windows, or the Linux file navigator), create a new folder in your chosen location called `cpp-deep-dive`, then inside that folder create another folder called `Lesson 1`. Each lesson, we'll create a new folder in `cpp-deep-dive`.
+* **Recommended structure**: Using your file navigator (`Finder` on Mac, `Files` on Windows, or the Linux file navigator), create a new folder in your chosen location called `cpp-deep-dive`, then inside that folder create another folder called `Lesson 1`. Each lesson, we'll create a new folder in `cpp-deep-dive`.
 * Next, we need to set up a **build command**.
 * Compilers come with lots of commands and arguments we can pass through to make them detect stuff, act differently, and optimize aggressively. For now, we can practice setting a c++ standard.
 * This tutorial will cover `C++20` concepts, so we need to indicate that we require the compiler to recognize features from this version and below.
-    * *Note*: Every 3 years, the C++ community comes up with a new version, containing new features. The number represents the date the version was released. This means we have c++11, c++14, c++17, c++20, etc. up to the newer c++26. c++20 is widely supported and a great starting point.
+    * *Note*: Every 3 years, the C++ community comes up with a new version, containing new features. The number represents the date the version was released. This means we have C++11, C++14, C++17, C++20, etc. up to the newer C++26. C++20 is widely supported and a great starting point.
     * A worry I had when I started out was that new versions were like different languages, where code that runs in one version wouldn't run in newer ones. **This is not the case**. New versions typically just introduce new features.
-* In vscode, click `open folder`, navigate to `Lesson 1`, and hit `open`. In the top left of vscode, you should now see `Lesson 1`. to the right of it, you'll notice three buttons. The first two are `New File` and `New Folder`. Click on `New File`, and call it `main.cpp`.
-* Click on `main.cpp` if you're not already in it, click on your new file and you should now see a place to type.
+* In vscode, click `open folder`, navigate to `Lesson 1`, and hit `open`. In the top left of vscode, you should now see `Lesson 1`. to the right of it, you'll notice a few buttons. The first two are `New File` and `New Folder`. Click on `New File`, and call it `main.cpp`.
+* Click on `main.cpp` if you're not already editing it, and you should now see a place to type.
 * Paste in the below code:
 ```cpp
 #include <iostream>
@@ -91,16 +114,17 @@ int main(){
     return 0;
 }
 ```
-* Next, save your file using `ctrl + s` (Windows/Linux) or `cmd + s` (Mac), then direct your attention to the top section of vscode. Click `Terminal`, then `Configure default build task`. 
+For now, you don't need to understand how this works.
+* Next, save your file using `Ctrl + s` (Windows/Linux) or `Cmd + s` (Mac), then direct your attention to the top section of vscode. Click `Terminal`, then `Configure default build task`. 
 * Next, click your chosen compiler. This typically looks like `C/C++: clang++ build active file` or `C/C++: g++ build active file`. 
 * Upon clicking your compiler of choice, vscode will create a new folder called `.vscode`, which contains `tasks.json`. This provides a convenient way to compile your program, as it gives default build instructions. 
-* Inside the `"args"` section, you'll see quoted arguments starting with a `"-"`. These are known as **build flags**, and they customize the behavior of your compiler.
-* These build flags provide something important to this tutorial: Specifying c++ version.
+* Inside the `"args"` section of `tasks.json`, you'll see quoted arguments starting with a `"-"`. These are known as **build flags**, and they customize the behavior of your compiler.
+* These build flags provide something important to this tutorial: Specifying C++ version.
 * Add a new flag anywhere in the list (make sure it follows the pattern of having a comma at the end if there are flags after it): `"-std=c++20"`
-* The flag we just added tells the compiler that we are compiling with C++20, which will be important later on.
+* The flag we just added tells the compiler that we are building with C++20, which will be important later on.
 ---
 * Now there's only one more thing to do: Compile and run your program.
-* While `main.cpp` is selected, hit `ctrl + shift + b` (Windows / Linux) or `cmd + shift + b` (Mac).
+* While `main.cpp` is selected, hit `Ctrl + Shift + b` (Windows / Linux) or `Cmd + Shift + b` (Mac).
 * Example terminal of a successful build:
 ```
  *  Executing task: C/C++: clang++ build active file 
@@ -112,7 +136,7 @@ Build finished successfully.
  *  Terminal will be reused by tasks, press any key to close it. 
 
 ```
-* Close this build terminal, then hit `ctrl + shift + ~` to open a new terminal.
+* Close this build terminal, then hit `Ctrl + Shift + ~` (yes, even on Mac!) to open a new terminal.
 * To run your program, type `./main` into your new terminal, and you should see your program execute!
 ```
 sprch28@MacBook-Pro Lesson 1 % ./main
@@ -122,9 +146,9 @@ Hello, World!
 
 ## 6. Common Beginner Errors
 There are many reasons why the compiler may yell at you and fail to create a final application, but here are the commonly encountered reasons for beginners:
-* Missing semicolon: In c++, a semicolon acts like the end of a statement, similar to a period in human languages. Missing semicolons can sometimes produce very vague errors, so always double check they're in all the required places.
-    * While some programming languages rely on indentation to explain where things start and end, c++ does not. This is why semicolons are required.
-* Running before building: If you try to run `./main` before building, `main` or `main.exe` doesn't even exist yet. This will mean your computer can't find it and you need to compile. This is also a consideration to have when re-compiling. If you had a bug but fixed it and forgot to build again, running the program will mean you're running the old program with the bug.
+* Missing semicolon: In C++, a semicolon acts like the end of a statement, similar to a period in human languages. Missing semicolons can sometimes produce very vague errors, so always double check they're in all the required places.
+    * While some programming languages rely on indentation to explain where things start and end, C++ does not. This is why semicolons are required.
+* Running before building: If you try to run `./main` before building, `main` or `main.exe` doesn't even exist yet. This means your computer will fail to find it and you need to compile your C++ file. This is also a consideration to have when re-compiling. If you had a bug but fixed it and forgot to re-build the file, running the program will mean you're still running the old code that contains the bug.
 
 ## 7. Common Programming Vocabulary
 
@@ -139,4 +163,4 @@ There are many reasons why the compiler may yell at you and fail to create a fin
 
 ---
 ### Final Considerations
-* Notice that when creating a default build task in our example, it was labeled as `build active file`. This is because whatever cpp file you have open while building, the compiler will create the program with the same name as it. If you have `hello.cpp` and build that file, the build task vscode generated will compile the code to `hello` or `hello.exe`, so you need to run `./hello`  or `./hello.exe` instead of `./main` / `./main.exe`
+* Notice that when creating a default build task in our example, it was labeled as `build active file`. This is because whatever cpp file you have open while building, the compiler will create the program with the same name as it. If you have `hello.cpp` and build that file, the build task vscode generated will compile the code to `hello` or `hello.exe`, so you need to run `./hello`  or `./hello.exe` instead of `./main` or `./main.exe`
