@@ -1,0 +1,57 @@
+# Compiled object files & libraries
+*.o
+*.obj
+*.lo
+*.slo
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.la
+*.lai
+
+# Executables & debug symbols
+*.exe
+*.out
+*.app
+*.dSYM/
+*.pdb
+*.ilk
+
+# Build directories (CMake / Make / Ninja)
+build/
+out/
+bin/
+lib/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+Testing/
+
+# Lesson binaries built without an extension (e.g., Lesson 1/main)
+# Ignores extensionless files inside lesson folders while keeping Markdown/code/CMake files
+**/main
+**/hello
+
+# Editor & IDE files
+.vscode/*
+!.vscode/tasks.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
